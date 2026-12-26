@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#3B9EFF">
+  <title>Mumbai Games - Home</title>
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Mumbai Games","short_name":"Mumbai Games","start_url":".","display":"standalone","background_color":"#ffffff","theme_color":"#3B9EFF"}'>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #e8eef5;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background-color: #f2f7ff;
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.08);
+      padding-bottom: 85px;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Header */
+    .home-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(90deg, #3598FF 0%, #50AEFF 100%);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(43, 142, 255, 0.25);
+    }
+
+    .brand-title {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #FFE600;
+      text-shadow: 0 2px 4px rgba(0, 45, 110, 0.45);
+      font-style: italic;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wallet-chip {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 18px;
+      padding: 4px 10px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notif-icon {
+      position: relative;
+      font-size: 19px;
+      cursor: pointer;
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -4px;
+      right: -5px;
+      background: #FF3B30;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 10px;
+    }
+
+    .lang-pill {
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* Promo Banner */
+    .banner-box {
+      margin: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0E66FF 0%, #3BB2FF 55%, #0044CC 100%);
+      color: #fff;
+      padding: 16px;
+      box-shadow: 0 6px 14px rgba(14, 102, 255, 0.22);
+    }
+
+    .banner-tag {
+      display: inline-block;
+      background: #FFE600;
+      color: #003380;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+    }
+
+    .banner-title {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .banner-sub {
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.25);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      color: #FFE600;
+      font-weight: 700;
+    }
+
+    .banner-cta {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-join {
+      background: linear-gradient(180deg, #FFF275 0%, #FFB800 100%);
+      color: #4A2500;
+      border: none;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Notice Ticker */
+    .notice-bar {
+      margin: 0 12px 10px 12px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .marquee-wrap {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 12px;
+      color: #444;
+    }
+
+    .marquee-text {
+      display: inline-block;
+      animation: scrollText 16s linear infinite;
+    }
+
+    @keyframes scrollText {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .btn-detail {
+      background: linear-gradient(90deg, #42A5FF, #2B8EFF);
+      color: #fff;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Category Tabs */
+    .cat-scroll {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 4px 12px 10px 12px;
+      scrollbar-width: none;
+    }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+
+    .cat-item {
+      min-width: 64px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      cursor: pointer;
+    }
+
+    .cat-item.active {
+      background: linear-gradient(180deg, #52ADFF 0%, #2B8EFF 100%);
+      color: #ffffff;
+    }
+
+    .cat-emoji { font-size: 20px; display: block; margin-bottom: 3px; }
+    .cat-name { font-size: 11px; font-weight: 600; }
+
+    /* Game Sections */
+    .game-section { margin: 10px 12px 14px 12px; }
+    .sec-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .sec-title-wrap { display: flex; align-items: center; gap: 6px; }
+    .sec-title { font-size: 16px; font-weight: 800; color: #1E293B; }
+    .sec-badge { background: #D9EBFF; color: #2B8EFF; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+    .sec-all { font-size: 12px; color: #64748B; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+    .sec-all span { background: #2B8EFF; color: #fff; width: 16px; height: 16px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+    .game-card {
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .game-thumb {
+      height: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    }
+
+    .game-thumb-lg {
+      height: 105px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 8px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.45);
+    }
+
+    .game-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+      padding: 5px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sport-card {
+      border-radius: 12px;
+      padding: 16px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .kerala-card { border-radius: 10px; padding: 10px; color: #fff; cursor: pointer; }
+    .kerala-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; margin-bottom: 6px; }
+    .kerala-prize { background: rgba(255, 255, 255, 0.22); border-radius: 6px; padding: 4px 8px; font-size: 13px; font-weight: 900; text-align: center; margin-bottom: 6px; }
+    .kerala-foot { display: flex; justify-content: space-between; font-size: 10px; }
+
+    .win-row {
+      background: linear-gradient(90deg, #10B981 0%, #059669 100%);
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .win-user { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+    .win-avatar { width: 30px; height: 30px; border-radius: 50%; background: #FFE600; color: #064E3B; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+
+    .podium-wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; margin: 14px 0 10px 0; text-align: center; color: #fff; }
+    .podium-box { flex: 1; border-radius: 10px 10px 6px 6px; padding: 10px 4px; }
+    .podium-1 { background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%); min-height: 115px; }
+    .podium-2 { background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%); min-height: 95px; }
+    .podium-3 { background: linear-gradient(180deg, #F87171 0%, #DC2626 100%); min-height: 85px; }
+
+    .rank-row {
+      background: linear-gradient(90deg, #3B9EFF, #2563EB);
+      color: #fff;
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .footer-card { background: #ffffff; margin: 12px; border-radius: 14px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .pay-badges { display: flex; justify-content: space-around; align-items: center; padding: 10px 0; border-bottom: 1px solid #eef2f6; margin-bottom: 10px; font-weight: 800; font-size: 13px; color: #1E293B; }
+    .disclaimer-text { font-size: 11px; color: #64748B; line-height: 1.5; }
+
+    .menu-list { background: #ffffff; margin: 12px; border-radius: 14px; overflow: hidden; }
+    .menu-row { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; border-bottom: 1px solid #f1f5f9; font-size: 13px; font-weight: 600; color: #334155; cursor: pointer; }
+
+    .floating-receive {
+      position: fixed;
+      right: 14px;
+      bottom: 85px;
+      background: linear-gradient(180deg, #FF5E62 0%, #D91E2A 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(217, 30, 42, 0.4);
+      cursor: pointer;
+      z-index: 90;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 0 8px 0;
+      z-index: 150;
+    }
+
+    .nav-item { text-align: center; font-size: 11px; color: #64748B; font-weight: 600; cursor: pointer; flex: 1; }
+    .nav-item.active { color: #2B8EFF; }
+    .nav-icon { font-size: 19px; display: block; margin-bottom: 2px; }
+    .nav-center-btn {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, #52ADFF 0%, #1E78FF 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 22px;
+      margin: -20px auto 3px auto;
+      box-shadow: 0 4px 10px rgba(30, 120, 255, 0.4);
+      border: 3px solid #ffffff;
+    }
+
+    /* 40% BONUS MODAL */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .bonus-modal {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, #74B9FF 0%, #A3D2FF 15%, #EBF5FF 100%);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .modal-top { text-align: center; padding: 14px 14px 8px 14px; color: #ffffff; }
+    .modal-top h2 { font-size: 18px; font-weight: 700; text-shadow: 0 1px 3px rgba(0, 60, 130, 0.3); }
+    .modal-top p { font-size: 11px; color: #eef7ff; }
+
+    .bonus-list { max-height: 350px; overflow-y: auto; padding: 6px 12px; }
+    .bonus-card { background: #ffffff; border-radius: 12px; padding: 11px 12px; margin-bottom: 9px; }
+    .card-row-1 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .card-title { font-size: 14px; font-weight: 700; color: #222; }
+    .card-reward { font-size: 14px; font-weight: 800; color: #FF7A00; }
+    .card-desc { font-size: 11px; color: #777; margin-bottom: 8px; }
+    .card-row-2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .progress-bar { flex: 1; height: 16px; background: #E4E7ED; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: #ffffff; }
+    .btn-deposit-sm { border: 1px solid #FFA940; background: #FFFDF9; color: #FF8800; padding: 5px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+    .modal-footer { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; background: #D8ECFF; }
+    .no-remind { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #4A6585; }
+    .btn-activity { background: linear-gradient(90deg, #3B9EFF 0%, #1E78FF 100%); color: #ffffff; border: none; padding: 8px 24px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+    .close-circle {
+      margin-top: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      display: none;
+      z-index: 2000;
+      text-align: center;
+      max-width: 90%;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="app-container">
+    <!-- Sticky Header -->
+    <div class="home-topbar">
+      <div class="brand-title">MUMBAI GAMES</div>
+      <div class="topbar-right">
+        <div class="wallet-chip" onclick="openBonusPopup()">💳 ₹ <span id="topWallet">0.00</span></div>
+        <div class="notif-icon" onclick="showToast('2 New Bonus Notifications')">🔔<span class="notif-badge">2</span></div>
+        <div class="lang-pill" onclick="toggleLang()" id="langBtn">EN</div>
+      </div>
+    </div>
+
+    <!-- Promo Banner -->
+    <div class="banner-box">
+      <span class="banner-tag">MUMBAI GAMES BONUS</span>
+      <div class="banner-title">40% FIRST DEPOSIT BONUS</div>
+      <div class="banner-sub">DEPOSIT ₹100 TO ₹50,000 & GET 40% EXTRA!</div>
+      <div class="banner-cta">
+        <span style="font-size:11px; opacity:0.9;">Instant Wallet Credit</span>
+        <button class="btn-join" onclick="openBonusPopup()">JOIN NOW</button>
+      </div>
+    </div>
+
+    <!-- Scrolling Announcement Bar -->
+    <div class="notice-bar">
+      <span>🔊</span>
+      <div class="marquee-wrap">
+        <span class="marquee-text">Welcome to Mumbai Games! Instant UPI & Bank Deposit/Withdrawal 24/7. Claim 40% First Deposit Bonus up to ₹20,000 today!</span>
+      </div>
+      <button class="btn-detail" onclick="openBonusPopup()">🔥 Detail</button>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="cat-scroll">
+      <div class="cat-item active" onclick="filterCategory(this, 'all')"><span class="cat-emoji">🔥</span><span class="cat-name">Home</span></div>
+      <div class="cat-item" onclick="filterCategory(this, 'lottery')"><span class="cat-emoji">🎱</span><span class="cat-name">Lottery</span></div>
+      <div class="cat-item" onclick="filterCategory(this, 'kerala')"><span class="cat-emoji">🎫</span><span class="cat-name">Kerala</span></div>
+      <div class="cat-item" onclick="filterCategory(this, 'casino')"><span class="cat-emoji">🎰</span><span class="cat-name">Casino</span></div>
+      <div class="cat-item" onclick="filterCategory(this, 'slots')"><span class="cat-emoji">🍒</span><span class="cat-name">Slots</span></div>
+      <div class="cat-item" onclick="filterCategory(this, 'sports')"><span class="cat-emoji">⚽</span><span class="cat-name">Sports</span></div>
+      <div class="cat-item" onclick="filterCategory(this, 'rummy')"><span class="cat-emoji">🃏</span><span class="cat-name">Rummy</span></div>
+      <div class="cat-item" onclick="filterCategory(this, 'fishing')"><span class="cat-emoji">🐠</span><span class="cat-name">Fishing</span></div>
+      <div class="cat-item" onclick="filterCategory(this, 'original')"><span class="cat-emoji">⭐</span><span class="cat-name">Original</span></div>
+    </div>
+
+    <!-- LOTTERY SECTION -->
+    <div class="game-section" data-cat="lottery">
+      <div class="sec-header">
+        <div class="sec-title-wrap"><span class="sec-title">🎱 Lottery</span><span class="sec-badge">5 GAMES</span></div>
+        <div class="sec-all">All <span>❯</span></div>
+      </div>
+      <div class="grid-4">
+        <div class="game-card" onclick="launchGame('Win Go')"><div class="game-thumb" style="background:linear-gradient(135deg,#FF6B6B,#FF8E53);">🎱<br>Win Go</div><div class="game-label">Win Go</div></div>
+        <div class="game-card" onclick="launchGame('Racing')"><div class="game-thumb" style="background:linear-gradient(135deg,#D90429,#EF233C);">🏎️<br>Racing</div><div class="game-label">Racing</div></div>
+        <div class="game-card" onclick="launchGame('K3')"><div class="game-thumb" style="background:linear-gradient(135deg,#8338EC,#3A86FF);">🎲<br>K3</div><div class="game-label">K3</div></div>
+        <div class="game-card" onclick="launchGame('5D')"><div class="game-thumb" style="background:linear-gradient(135deg,#06D6A0,#118AB2);">🔢<br>5D</div><div class="game-label">5D</div></div>
+      </div>
+    </div>
+
+    <!-- HOT GAMES SECTION -->
+    <div class="game-section" data-cat="hot">
+      <div class="sec-header">
+        <div class="sec-title-wrap"><span class="sec-title">🔥 Hot games</span><span class="sec-badge">45 GAMES</span></div>
+        <div class="sec-all">All <span>❯</span></div>
+      </div>
+      <div class="grid-4">
+        <div class="game-card" onclick="launchGame('Money Coming')"><div class="game-thumb" style="background:linear-gradient(135deg,#15803D,#22C55E);">💵<br>10000X</div><div class="game-label">Money coming</div></div>
+        <div class="game-card" onclick="launchGame('Chicken Road 2')"><div class="game-thumb" style="background:linear-gradient(135deg,#EA580C,#F97316);">🐔<br>ROAD 2</div><div class="game-label">Chicken Road 2</div></div>
+        <div class="game-card" onclick="launchGame('Chicken Road')"><div class="game-thumb" style="background:linear-gradient(135deg,#DC2626,#F43F5E);">🐓<br>CHICKEN</div><div class="game-label">Chicken Road</div></div>
+        <div class="game-card" onclick="launchGame('Aviator')"><div class="game-thumb" style="background:linear-gradient(135deg,#991B1B,#E11D48);">✈️<br>Aviator</div><div class="game-label">Aviator</div></div>
+        <div class="game-card" onclick="launchGame('Squid Gambler')"><div class="game-thumb" style="background:linear-gradient(135deg,#0F172A,#0D9488);">🎭<br>SQUID</div><div class="game-label">Squid Gambler</div></div>
+        <div class="game-card" onclick="launchGame('Twist X-Mas')"><div class="game-thumb" style="background:linear-gradient(135deg,#4F46E5,#9333EA);">🎡<br>TWIST</div><div class="game-label">Twist X-Mas</div></div>
+        <div class="game-card" onclick="launchGame('Fortune Gems')"><div class="game-thumb" style="background:linear-gradient(135deg,#B45309,#F59E0B);">💎<br>GEMS 3</div><div class="game-label">Fortune Gems</div></div>
+        <div class="game-card" onclick="launchGame('Super Ace')"><div class="game-thumb" style="background:linear-gradient(135deg,#1D4ED8,#3B82F6);">♠️<br>ACE</div><div class="game-label">Super Ace</div></div>
+      </div>
+    </div>
+
+    <!-- KERALA SECTION -->
+    <div class="game-section" data-cat="kerala">
+      <div class="sec-header">
+        <div class="sec-title-wrap"><span class="sec-title">🎫 Kerala</span><span class="sec-badge">6 DRAWS</span></div>
+        <div class="sec-all">All <span>❯</span></div>
+      </div>
+      <div class="grid-2">
+        <div class="kerala-card" style="background:linear-gradient(135deg,#059669,#10B981);" onclick="launchGame('Win-Win Draw')">
+          <div class="kerala-top"><span>WIN-WIN</span><span>MON 3PM</span></div>
+          <div class="kerala-prize">₹ 75 LAKHS</div>
+          <div class="kerala-foot"><span>Ticket: ₹40</span><span>Join Now ❯</span></div>
+        </div>
+        <div class="kerala-card" style="background:linear-gradient(135deg,#2563EB,#3B82F6);" onclick="launchGame('Fifty-Fifty Draw')">
+          <div class="kerala-top"><span>FIFTY-FIFTY</span><span>WED 3PM</span></div>
+          <div class="kerala-prize">₹ 1 CRORE</div>
+          <div class="kerala-foot"><span>Ticket: ₹50</span><span>Join Now ❯</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASINO & SLOTS SECTION -->
+    <div class="game-section" data-cat="casino">
+      <div class="sec-header">
+        <div class="sec-title-wrap"><span class="sec-title">🎰 Casino & Slots</span><span class="sec-badge">LIVE</span></div>
+        <div class="sec-all">All <span>❯</span></div>
+      </div>
+      <div class="grid-3">
+        <div class="game-card" onclick="launchGame('Dragon Tiger')"><div class="game-thumb-lg" style="background:linear-gradient(135deg,#7C2D12,#EA580C);">🐉<br>Dragon Tiger</div><div class="game-label">Dragon Tiger</div></div>
+        <div class="game-card" onclick="launchGame('Andar Bahar')"><div class="game-thumb-lg" style="background:linear-gradient(135deg,#1E3A8A,#2563EB);">🃏<br>Andar Bahar</div><div class="game-label">Andar Bahar</div></div>
+        <div class="game-card" onclick="launchGame('Teen Patti')"><div class="game-thumb-lg" style="background:linear-gradient(135deg,#581C87,#9333EA);">👑<br>Teen Patti</div><div class="game-label">Teen Patti</div></div>
+      </div>
+    </div>
+
+    <!-- SPORTS SECTION -->
+    <div class="game-section" data-cat="sports">
+      <div class="sec-header">
+        <div class="sec-title-wrap"><span class="sec-title">⚽ Sports</span></div>
+      </div>
+      <div class="sport-card" style="background:linear-gradient(90deg,#0284C7,#38BDF8);" onclick="launchGame('9Wickets Cricket')">
+        <span>🏏 9WICKETS CRICKET</span>
+        <span>PLAY ❯</span>
+      </div>
+      <div class="sport-card" style="background:linear-gradient(90deg,#16A34A,#4ADE80);" onclick="launchGame('SABA Sports')">
+        <span>⚽ SABA SPORTS</span>
+        <span>PLAY ❯</span>
+      </div>
+    </div>
+
+    <!-- WINNING INFORMATION -->
+    <div class="game-section">
+      <div class="sec-header">
+        <div class="sec-title-wrap"><span class="sec-title">🏆 Winning information</span></div>
+      </div>
+      <div id="winFeed">
+        <div class="win-row">
+          <div class="win-user"><div class="win-avatar">M</div><span>Mem***892</span></div>
+          <span>Win Go</span>
+          <strong>+ ₹14,800.00</strong>
+        </div>
+        <div class="win-row">
+          <div class="win-user"><div class="win-avatar">R</div><span>Mem***314</span></div>
+          <span>Aviator</span>
+          <strong>+ ₹28,500.00</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- TODAY'S EARNINGS CHART -->
+    <div class="game-section">
+      <div class="sec-header">
+        <div class="sec-title-wrap"><span class="sec-title">📊 Today's earnings chart</span></div>
+      </div>
+      <div class="podium-wrap">
+        <div class="podium-box podium-2">
+          <div style="font-size:16px;">🥈</div>
+          <div style="font-size:11px; font-weight:700;">Mem***401</div>
+          <div style="font-size:12px; font-weight:900; margin-top:4px;">₹1,42,800</div>
+        </div>
+        <div class="podium-box podium-1">
+          <div style="font-size:20px;">🥇</div>
+          <div style="font-size:12px; font-weight:800;">Mem***995</div>
+          <div style="font-size:14px; font-weight:900; margin-top:4px;">₹2,85,400</div>
+        </div>
+        <div class="podium-box podium-3">
+          <div style="font-size:16px;">🥉</div>
+          <div style="font-size:11px; font-weight:700;">Mem***772</div>
+          <div style="font-size:12px; font-weight:900; margin-top:4px;">₹98,650</div>
+        </div>
+      </div>
+      <div class="rank-row"><span>4 &nbsp; Mem***518</span><span>₹76,200.00</span></div>
+      <div class="rank-row"><span>5 &nbsp; Mem***109</span><span>₹64,900.00</span></div>
+    </div>
+
+    <!-- QUICK MENU LIST -->
+    <div class="menu-list">
+      <div class="menu-row" onclick="toggleLang()"><span>🌐 Language</span><span>English / हिंदी ❯</span></div>
+      <div class="menu-row" onclick="showToast('24/7 Customer Service Online')"><span>🎧 24/7 Customer service</span><span>❯</span></div>
+      <div class="menu-row" onclick="showToast('Beginner Guide Opened')"><span>📘 Beginner's Guide</span><span>❯</span></div>
+      <div class="menu-row" onclick="logoutToIndex()"><span>🚪 Switch Account / Logout</span><span>❯</span></div>
+    </div>
+
+    <!-- FOOTER & PAYMENT BADGES -->
+    <div class="footer-card">
+      <div class="pay-badges">
+        <span>📱 UPI</span>
+        <span>🏦 IMPS</span>
+        <span>💳 Paytm</span>
+        <span>🔞 18+</span>
+      </div>
+      <p class="disclaimer-text">
+        Mumbai Games advocates responsible entertainment. This platform is strictly for users aged 18 and above. Play responsibly within your limits.
+      </p>
+    </div>
+
+    <!-- FLOATING BONUS BUTTON -->
+    <div class="floating-receive" onclick="openBonusPopup()">
+      🎁<br>40%<br>BONUS
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <div class="bottom-nav">
+      <div class="nav-item active" onclick="showToast('Home')"><span class="nav-icon">🏠</span>Home</div>
+      <div class="nav-item" onclick="openBonusPopup()"><span class="nav-icon">🎁</span>Activity</div>
+      <div class="nav-item" onclick="openBonusPopup()"><div class="nav-center-btn">💎</div>Promotion</div>
+      <div class="nav-item" onclick="openBonusPopup()"><span class="nav-icon">👛</span>Wallet</div>
+      <div class="nav-item" onclick="logoutToIndex()"><span class="nav-icon">👤</span>Account</div>
+    </div>
+  </div>
+
+  <!-- EXTRA FIRST DEPOSIT BONUS POPUP -->
+  <div class="modal-overlay hidden" id="bonusOverlay">
+    <div class="bonus-modal">
+      <div class="modal-top">
+        <h2>Extra first deposit bonus</h2>
+        <p>* Each account can only receive rewards once</p>
+      </div>
+      <div class="bonus-list" id="bonusListContainer"></div>
+      <div class="modal-footer">
+        <label class="no-remind">
+          <input type="checkbox" id="noRemindCheck">
+          <span>No more reminders today</span>
+        </label>
+        <button class="btn-activity" onclick="closeBonusPopup()">Activity</button>
+      </div>
+    </div>
+    <div class="close-circle" onclick="closeBonusPopup()">✕</div>
+  </div>
+
+  <script>
+    let isHindi = false;
+    let walletBalance = parseFloat(localStorage.getItem('mumbai_games_bal') || '0');
+    const bonusSlabs = [100, 300, 500, 1000, 5000, 10000, 25000, 50000];
+
+    function renderBonusCards() {
+      const container = document.getElementById('bonusListContainer');
+      container.innerHTML = bonusSlabs.map(amount => {
+        const bonus = Math.round(amount * 0.40);
+        return `
+          <div class="bonus-card">
+            <div class="card-row-1">
+              <span class="card-title">First deposit ${amount}</span>
+              <span class="card-reward">+ ₹${bonus}</span>
+            </div>
+            <div class="card-desc">
+              Deposit ${amount} for the first time in your account and you can receive ${bonus} (40% Bonus)
+            </div>
+            <div class="card-row-2">
+              <div class="progress-bar">0/${amount}</div>
+              <button class="btn-deposit-sm" onclick="selectDeposit(${amount}, ${bonus})">Deposit</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2400);
+    }
+
+    function toggleLang() {
+      isHindi = !isHindi;
+      document.getElementById('langBtn').innerText = isHindi ? 'HI' : 'EN';
+      showToast(isHindi ? 'भाषा: हिंदी' : 'Language: English');
+    }
+
+    function filterCategory(el, cat) {
+      document.querySelectorAll('.cat-item').forEach(item => item.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('.game-section[data-cat]').forEach(sec => {
+        if (cat === 'all' || sec.getAttribute('data-cat') === cat) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    }
+
+    function launchGame(name) {
+      showToast('Launching ' + name + '...');
+    }
+
+    function openBonusPopup() {
+      renderBonusCards();
+      document.getElementById('bonusOverlay').classList.remove('hidden');
+    }
+
+    function closeBonusPopup() {
+      if (document.getElementById('noRemindCheck').checked) {
+        localStorage.setItem('mumbai_games_no_remind', 'true');
+      }
+      document.getElementById('bonusOverlay').classList.add('hidden');
+    }
+
+    function selectDeposit(amount, bonus) {
+      walletBalance += (amount + bonus);
+      localStorage.setItem('mumbai_games_bal', walletBalance.toString());
+      updateWallet();
+      closeBonusPopup();
+      showToast(`Demo Deposit ₹${amount} + ₹${bonus} Bonus Added!`);
+    }
+
+    function updateWallet() {
+      document.getElementById('topWallet').innerText = walletBalance.toFixed(2);
+    }
+
+    function logoutToIndex() {
+      window.location.href = 'index.html';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateWallet();
+      if (!localStorage.getItem('mumbai_games_no_remind')) {
+        openBonusPopup();
+      }
+    });
+  </script>
+</body>
+</html>
